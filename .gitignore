@@ -1,0 +1,19 @@
+# Versiones de trabajo y borradores
+feria_salud.html
+feria_salud_v1.html
+feria_salud_v2.html
+feria_salud_v3.html
+feria_salud_v4.html
+feria_salud_A3_apaisado.html
+feria_salud_v1_files/
+
+# Exportaciones e imágenes de vista previa
+*.png
+*.jpg
+*.jpeg
+!assets/**
+
+# Sistema / editor
+.DS_Store
+.claude/
+node_modules/

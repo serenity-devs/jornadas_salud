@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Jornada de Salud Comunitaria del Rincón de Ademuz · 3 y 4 de agosto de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15332a;
+    --green-900:#173a24;
+    --green-800:#1f4a2d;
+    --green-700:#2b6942;
+    --green-600:#3a7d4f;
+    --green-500:#4f9d68;
+    --green-300:#93c4a2;
+    --sage:#cfe1d1;
+    --mint:#e9f2e7;
+    --teal-800:#1b5567;
+    --teal-700:#216a80;
+    --teal-500:#2f8aa6;
+    --teal-300:#8ec7d8;
+    --teal-soft:#d8ebf1;
+    --paper:#f6f2e6;
+    --paper-2:#efe7d4;
+    --apricot:#e2894b;
+    --apricot-soft:#f2b878;
+    --apple:#d8503f;
+    --line:rgba(23,58,36,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{background:#d3dccf;font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);padding:22px 16px;display:flex;justify-content:center}
+
+  .poster{width:1000px;max-width:100%;position:relative;overflow:hidden;border-radius:26px;
+    background:
+      radial-gradient(1100px 640px at 80% -6%, rgba(147,196,162,.32), transparent 60%),
+      radial-gradient(820px 560px at 6% 40%, rgba(142,199,216,.20), transparent 55%),
+      var(--paper);
+    box-shadow:0 34px 84px rgba(20,49,30,.26), 0 0 0 1px rgba(20,49,30,.05)}
+  .poster::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.04;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-7px) rotate(var(--r,0deg))}}
+  .rise{opacity:0;animation:rise .6s cubic-bezier(.2,.7,.3,1) forwards}
+  .squiggle{display:block;height:9px;width:120px;margin-top:5px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;color:#f2efe0;padding:26px 56px 58px;overflow:hidden;
+    background:
+      radial-gradient(680px 380px at 88% 6%, rgba(47,138,166,.42), transparent 62%),
+      linear-gradient(160deg,var(--green-900) 0%, var(--green-700) 46%, var(--teal-700) 100%)}
+  .leaf{position:absolute;pointer-events:none}
+  .leaf.a{top:150px;left:-30px;width:180px;opacity:.24;--r:-6deg;animation:floaty 9s ease-in-out infinite}
+  .leaf.b{bottom:66px;right:-30px;width:160px;opacity:.16;--r:10deg;animation:floaty 7.5s ease-in-out .5s infinite}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;position:relative;z-index:3}
+  .eyebrow{font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:12.5px;color:var(--apricot-soft);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:32px;height:2px;background:var(--apricot-soft);border-radius:2px}
+  .crest{background:rgba(255,255,255,.95);border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 12px 26px rgba(0,0,0,.22);min-width:116px}
+  .crest img{height:60px}
+  .crest span{font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green-800);text-align:center;line-height:1.25}
+
+  .hero-main{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:16px}
+  .hero-titles{min-width:0}
+  h1.title{font-family:"Fraunces",serif;font-weight:900;line-height:.92;letter-spacing:-.02em;font-size:58px;margin:0;position:relative;z-index:3;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+  h1.title .num{color:var(--apricot-soft);font-style:italic}
+  h1.title .accent{font-style:italic;font-weight:600;color:var(--teal-300)}
+  .place-line{position:relative;z-index:3;margin-top:7px;font-family:"Fraunces",serif;font-weight:600;font-size:23px;color:#eaf3ec;display:flex;align-items:center;gap:12px}
+  .place-line::before,.place-line::after{content:"";height:2px;width:26px;background:var(--teal-300);border-radius:2px;opacity:.8}
+  .subtitle-tag{display:inline-block;position:relative;z-index:3;margin-top:10px;font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:20px;color:#0f2a1a;background:var(--apricot-soft);padding:5px 17px;border-radius:14px 14px 14px 4px;transform:rotate(-1deg)}
+  .hero-meta{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+  .chip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.24);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+  .chip.warm{background:var(--apricot);border-color:transparent;color:#331802}
+  .chip svg{width:18px;height:18px}
+  .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;display:block}
+
+  /* ---------- BODY / SECTIONS ---------- */
+  .body{padding:24px 56px 8px}
+  .section-head{margin:24px 0 12px}
+  .section-head:first-child{margin-top:4px}
+  .section-head .row{display:flex;align-items:center;gap:16px}
+  .section-head h2{font-family:"Fraunces",serif;font-weight:700;font-size:26px;letter-spacing:-.01em;color:var(--green-800);white-space:nowrap;display:flex;align-items:center;gap:12px}
+  .section-head h2 .hi{width:30px;height:30px;flex:none;color:var(--teal-500)}
+  .section-head .rule{height:2px;background:linear-gradient(90deg,var(--line),transparent);flex:1;border-radius:2px}
+  .section-head .daytag{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--green-600);padding:6px 13px;border-radius:9px}
+  .squiggle{color:var(--apricot)}
+  .section-head.blue .squiggle{color:var(--teal-500)}
+  .section-head.blue h2{color:var(--teal-800)}
+
+  /* ¿Qué es? */
+  .quees{display:grid;grid-template-columns:1.55fr 1fr;gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(20,49,30,.12)}
+  .quees .qtext{background:var(--teal-soft);padding:20px 26px}
+  .quees .qtext p{font-size:16px;line-height:1.5;color:#20414a;font-weight:500}
+  .quees .qtext p b{color:var(--teal-800);font-weight:800}
+  .quees .qicons{background:linear-gradient(150deg,var(--teal-700),var(--teal-500));display:flex;align-items:center;justify-content:space-around;padding:16px 18px;gap:8px}
+  .qi{display:flex;flex-direction:column;align-items:center;gap:8px;color:#eaf6f9;font-weight:700;font-size:11.5px;text-align:center;width:84px}
+  .qi .b{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.15);display:grid;place-items:center}
+  .qi svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Objetivos */
+  .objs{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+  .obj{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 14px;box-shadow:0 8px 18px rgba(20,49,30,.06)}
+  .obj .ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green-600);display:grid;place-items:center;margin-top:1px}
+  .obj:nth-child(even) .ck{background:var(--teal-500)}
+  .obj .ck svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .obj p{font-size:14.5px;line-height:1.4;font-weight:700;color:var(--green-900)}
+
+  /* Inauguration feature */
+  .feature{display:grid;grid-template-columns:1.08fr .92fr;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(20,49,30,.16);border:1px solid var(--line)}
+  .feature .left{background:linear-gradient(150deg,var(--teal-800),var(--green-700));color:#f2efe1;padding:22px 28px;position:relative}
+  .feature .flag{display:inline-block;background:var(--apricot);color:#331802;font-weight:800;font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+  .feature h3{font-family:"Fraunces",serif;font-size:31px;font-weight:700;line-height:1.0;margin:10px 0 7px}
+  .feature h3 em{font-style:italic;font-weight:600;color:var(--apricot-soft)}
+  .feature h3 .role{font-size:17px;font-weight:600;font-style:normal;color:#e2eee0}
+  .feature .who{font-size:15.5px;color:#e2eee0;line-height:1.5}
+  .feature .who b{color:#fff}
+  .feature .right{background:var(--mint);padding:18px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .feature .right .h{font-family:"Fraunces",serif;font-weight:600;font-size:15px;color:var(--green-700);font-style:italic}
+  .runsheet{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .runsheet li{display:flex;gap:13px;align-items:center;font-size:14.5px}
+  .runsheet .rt{font-weight:800;color:#fff;background:var(--green-600);border-radius:8px;padding:3px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+  .runsheet .rd b{color:var(--green-800)}.runsheet .rd span{color:#5f7565}
+
+  /* timeline */
+  .day{margin-top:6px}
+  .slot{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .slot:last-child{border-bottom:1px solid var(--line)}
+  .slot .time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--teal-700);font-size:15.5px;line-height:1.25;padding-top:1px}
+  .slot .time small{display:block;font-weight:700;color:#9aa89b;font-size:12px}
+  .tracks{display:flex;flex-direction:column;gap:10px}
+  .tracks:has(.track + .track){display:grid;grid-template-columns:1fr 190px;gap:10px 20px;align-items:start}
+  .tracks:has(.track + .track) .track:last-child{border-left:1px solid var(--line);padding-left:18px}
+  .track{display:block}
+  .tag{display:inline-block;flex:none;font-weight:800;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:middle}
+  .tag.pon{background:var(--sage);color:var(--green-800)}
+  .tag.act{background:var(--teal-soft);color:var(--teal-800)}
+  .track .txt .theme{font-family:"Hanken Grotesk";font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--apricot);display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .track .txt h4{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:17.5px;line-height:1.2;color:var(--green-900)}
+  .track .txt h4.plain{font-style:normal;font-family:"Hanken Grotesk";font-weight:800;font-size:16px}
+  .track .txt .spk{font-size:13.5px;color:#54685a;line-height:1.42;margin-top:3px}
+  .track .txt .spk b{color:var(--green-800);font-weight:700}
+
+  /* Temas de salud */
+  .temas{display:flex;flex-wrap:wrap;gap:12px}
+  .tema{flex:1 1 calc(25% - 12px);min-width:150px;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 14px;box-shadow:0 8px 18px rgba(20,49,30,.06)}
+  .tema .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--mint)}
+  .tema:nth-child(3n+2) .ic{background:var(--teal-soft)}
+  .tema:nth-child(3n+3) .ic{background:#fbe7d6}
+  .tema .ic svg{width:23px;height:23px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:var(--green-700)}
+  .tema:nth-child(3n+2) .ic svg{stroke:var(--teal-700)}
+  .tema:nth-child(3n+3) .ic svg{stroke:var(--apricot)}
+  .tema span{font-weight:800;font-size:13.5px;line-height:1.2;color:var(--green-900)}
+
+  /* both days band */
+  .band{margin-top:14px;background:linear-gradient(150deg,var(--teal-800),var(--green-700));color:#eef4ee;border-radius:20px;padding:22px 30px;position:relative;overflow:hidden}
+  .band .leaf-x{position:absolute;right:-26px;top:-26px;width:170px;opacity:.15;--r:16deg;animation:floaty 9s ease-in-out infinite}
+  .band-head{display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+  .band-head h2{font-family:"Fraunces",serif;font-weight:700;font-size:24px}
+  .band .sub{position:relative;z-index:2;font-size:13.5px;color:var(--apricot-soft);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:3px 0 14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;position:relative;z-index:2}
+  .acti{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 14px}
+  .acti .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--apricot);display:grid;place-items:center}
+  .acti .ic svg{width:22px;height:22px;stroke:#331802;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .acti h4{font-family:"Fraunces",serif;font-weight:600;font-size:16.5px;line-height:1.15}
+  .acti p{font-size:13px;color:#cfe0d0;line-height:1.4;margin-top:3px}
+  .acti p b{color:#fff;font-weight:700}
+
+  /* audience */
+  .aud{display:flex;flex-wrap:wrap;gap:9px}
+  .aperson{flex:1 1 calc(33.33% - 9px);min-width:150px;display:flex;flex-direction:row;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;box-shadow:0 6px 14px rgba(20,49,30,.05)}
+  .aperson .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center}
+  .aperson:nth-child(even) .ic{background:var(--mint)}
+  .aperson .ic svg{width:20px;height:20px;fill:none;stroke:var(--teal-700);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .aperson:nth-child(even) .ic svg{stroke:var(--green-700)}
+  .aperson span{font-weight:800;font-size:13px;color:var(--green-900);text-align:left;line-height:1.15}
+
+  /* pasaporte */
+  .passport{margin-top:16px;position:relative;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--paper-2);border:2px dashed var(--green-500);border-radius:20px;padding:18px 30px}
+  .passport::before,.passport::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--paper);top:50%;transform:translateY(-50%)}
+  .passport::before{left:-15px}.passport::after{right:-15px}
+  .stamp{width:106px;height:106px;border-radius:50%;background:var(--apricot);color:#331802;display:grid;place-items:center;text-align:center;transform:rotate(-7deg);box-shadow:0 9px 0 rgba(200,120,50,.32);border:3px solid #fff}
+  .stamp b{font-family:"Fraunces",serif;font-weight:700;font-size:16px;display:block;line-height:1.05}
+  .stamp small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:3px;font-weight:700}
+  .passport h3{font-family:"Fraunces",serif;font-size:24px;font-weight:700;color:var(--green-800)}
+  .passport p{font-size:15px;color:#4c5f51;line-height:1.5;margin-top:5px}
+  .prize{display:inline-flex;gap:10px;margin-top:13px;flex-wrap:wrap}
+  .prize span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;color:var(--green-800)}
+
+  /* LEMA final */
+  .lema{margin-top:20px;border-radius:22px;padding:30px 34px;text-align:center;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,var(--teal-800),var(--green-700));color:#f2f8ea}
+  .lema .lf{position:absolute;opacity:.14;pointer-events:none}
+  .lema .lf.l{left:-20px;bottom:-30px;width:170px;transform:rotate(-12deg)}
+  .lema .lf.r{right:-20px;top:-30px;width:150px;transform:rotate(18deg)}
+  .lema .q{font-family:"Fraunces",serif;font-style:italic;font-weight:700;font-size:34px;line-height:1.08;position:relative;z-index:2}
+  .lema .q .u{color:var(--apricot-soft)}
+  .lema .alt{position:relative;z-index:2;margin-top:12px;font-weight:700;color:var(--teal-300);font-size:15px;letter-spacing:.03em}
+
+  /* footer */
+  .footer{background:var(--green-900);color:#dfeadf;padding:24px 56px 30px;margin-top:16px}
+  .foot-tagline{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;text-align:center}
+  .foot-tagline .pin,.foot-tagline .apple{width:30px;height:30px;flex:none}
+  .foot-tagline b{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:23px;color:var(--apricot-soft)}
+  .foot-tagline .sep{color:#6f9079}
+  .flabel{text-align:center;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:#8fb096;margin-bottom:14px}
+  .muni-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px 22px;margin-bottom:18px}
+  .muni{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px}
+  .muni img{height:42px;width:auto;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.26))}
+  .muni span{font-size:9.5px;font-weight:700;color:#a9cbae;text-align:center;line-height:1.15}
+  .ent-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+  .ent{background:#fff;border-radius:11px;height:50px;padding:7px 12px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+  .ent img{max-height:31px;max-width:104px;width:auto;object-fit:contain}
+  .ent.wide img{max-width:124px}
+  .ent.pend{background:rgba(255,255,255,.05);border:2px dashed var(--green-300);color:#bcd3c0;text-align:center}
+  .ent.pend span{font-size:11px;font-weight:700;line-height:1.2;padding:0 8px}
+  .ent.pend small{display:block;font-size:9px;font-weight:700;color:var(--apricot-soft);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+  .foot-note{text-align:center;font-size:12.5px;color:#9db6a2;line-height:1.55;margin-top:18px}
+  .foot-note b{color:#eef4ee}
+
+  @media print{body{background:#fff;padding:0}.poster{box-shadow:none;border-radius:0;width:100%}@page{size:A3 portrait;margin:0}}
+  @media(max-width:720px){.body{padding:22px}.hero{padding:28px 22px 70px}h1.title{font-size:46px}
+    .quees,.objs,.feature,.grid2{grid-template-columns:1fr}.slot{grid-template-columns:66px 1fr;gap:12px}
+    .tema{flex:1 1 100%}.aperson{flex:1 1 45%}.footer{padding:26px 20px}}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero rise">
+    <svg class="leaf a" viewBox="0 0 180 120"><path d="M8 100C8 46 76 14 176 10c-6 74-64 108-128 110-8 0-28-6-40-20Z" fill="#ffffff"/></svg>
+    <svg class="leaf b" viewBox="0 0 160 120"><path d="M80 8C46 34 38 74 56 112c34-16 58-52 56-94-2-4-24-12-32-10Z" fill="#ffffff"/></svg>
+
+    <div class="hero-main">
+      <div class="hero-titles">
+        <h1 class="title"><span class="num">I</span> Jornada de<br>Salud <span class="accent">Comunitaria</span></h1>
+        <div class="place-line">Rincón de Ademuz</div>
+        <div class="subtitle-tag">Construyendo salud entre todos</div>
+      </div>
+      <div class="crest"><img src="assets/logos/mancomunidad.png" alt="Mancomunidad del Rincón de Ademuz"><span>Mancomunidad del<br>Rincón de Ademuz</span></div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="chip warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>3 y 4 de agosto de 2026</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Recinto Ermita Virgen de la Huerta, Ademuz</div>
+    </div>
+
+    <svg class="hills" viewBox="0 0 1000 120" preserveAspectRatio="none">
+      <path d="M0 70 C170 30 330 92 520 66 C690 44 840 96 1000 60 L1000 121 L0 121Z" fill="#216a80" opacity=".45"/>
+      <path d="M0 92 C150 66 320 108 500 92 C680 76 850 112 1000 88 L1000 121 L0 121Z" fill="#173d24" opacity=".55"/>
+      <path d="M0 104 C160 88 300 118 500 106 C700 94 840 120 1000 104 L1000 121 L0 121Z" fill="#f6f2e6"/>
+    </svg>
+  </header>
+
+  <div class="body">
+
+    <!-- ¿QUÉ ES? -->
+    <div class="quees rise" style="margin-top:4px">
+      <div class="qtext"><p>Un <b>encuentro abierto a toda la población</b> para promover hábitos saludables, fomentar la <b>participación ciudadana</b> y dar a conocer los <b>recursos y activos de salud</b> de nuestra comarca.</p></div>
+      <div class="qicons">
+        <div class="qi"><div class="b"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 7v4M10 9h4"/></svg></div>Salud</div>
+        <div class="qi"><div class="b"><svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 14c0-3-3-6-7-6 0 4 3 6 7 6Z"/></svg></div>Naturaleza</div>
+        <div class="qi"><div class="b"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 21c0-3.3 2.7-5 6-5s6 1.7 6 5M14 16c3 0 6 1.7 6 5"/></svg></div>Comunidad</div>
+      </div>
+    </div>
+
+    <!-- DÍA 3 -->
+    <div class="section-head rise">
+      <div class="row"><div class="daytag">Día 1</div><h2>Lunes 3 de agosto</h2><div class="rule"></div></div>
+      <svg class="squiggle" viewBox="0 0 120 9" fill="none"><path d="M2 5c14-6 26 6 40 0s26-6 40 0 24 2 34-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+
+    <!-- INAUGURACIÓN -->
+    <div class="feature rise">
+      <div class="left">
+        <span class="flag">Inauguración · 17:30 h</span>
+        <h3><em>Elvira Lindo</em> <span class="role">Escritora</span></h3>
+        <p class="who">La escritora inaugura las jornadas, acompañadas de <b>música en directo</b>.</p>
+      </div>
+      <div class="right">
+        <div class="h">De 17:30 a 18:15 h</div>
+        <ul class="runsheet">
+          <li><span class="rd"><b>Saludos institucionales</b></span></li>
+          <li><span class="rd"><b>Vídeo: soledad no deseada</b></span></li>
+          <li><span class="rd"><b>Inauguración con Elvira Lindo</b></span></li>
+          <li><span class="rd"><b>Cuarteto de cuerda</b></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day rise" style="margin-top:14px">
+      <div class="slot"><div class="time">18:15<small>19:00 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Prescripción social</span><h4>«Mapeando tu Comarca. La importancia de la prescripción social»</h4><div class="spk"><b>Soraya Moret Llorens</b>, técnica de Farmamundi<br><b>Luis López Cerrillo</b>, médico de Salud Pública</div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">19:00<small>19:30 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Salud mental</span><h4>«Fortaleza mental y equilibrio. Cómo cuidarnos en el día a día»</h4><div class="spk"><b>Feli Yuste Vicente</b>, enfermera especialista en salud mental y comunitaria<br>CRP San Juan de Dios · Teruel</div></div></div>
+        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Taller de RCP y DESA</h4><div class="spk"><b>Jesús Lara Villalba</b><br><b>Cristina Sáez Antón</b></div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">19:30<small>20:00 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Ginecología</span><h4>«Menopausia: una cuestión de salud que nos interesa a todos/as»</h4><div class="spk"><b>Nuria Abril Utrillas</b>, ginecóloga · Hospital Universitario La Fe, Valencia</div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">20:00<small>20:30 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Traumatología</span><h4>«Con el esqueleto a cuestas… Esta artrosis me está matando»</h4><div class="spk"><b>Carlos Martín Hernández</b>, jefe de servicio de COT · Hospital Universitario Miguel Servet</div></div></div>
+      </div></div>
+    </div>
+
+    <!-- DÍA 4 -->
+    <div class="section-head rise">
+      <div class="row"><div class="daytag">Día 2</div><h2>Martes 4 de agosto</h2><div class="rule"></div></div>
+      <svg class="squiggle" viewBox="0 0 120 9" fill="none"><path d="M2 5c14-6 26 6 40 0s26-6 40 0 24 2 34-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="day rise">
+      <div class="slot"><div class="time">18:00<small>18:30 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Cirugía</span><h4>«Cáncer de mama: conocer para prevenir y detectar a tiempo»</h4><div class="spk"><b>Marta González Pérez</b>, cirujana de la unidad de mama · Hospital Obispo Polanco<br><b>Jessica Martín Cuerva</b>, enfermera de cirugía y heridas complejas · Hospital Obispo Polanco</div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">18:30<small>19:00 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Agricultura</span><h4>«Sembrando bienestar: cómo la huerta tradicional del Rincón de Ademuz cuida nuestra salud»</h4><div class="spk"><b>Cristina Villalba Gallego</b>, técnica de Agricultura · Acuerdo Territorial (RINCÓN IMPULSA)</div></div></div>
+        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Yoga</h4><div class="spk">A cargo de <b>Jesús</b></div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">19:00<small>19:30 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Nutrición</span><h4>«Nútrete de diez y pasa un verano sin culpas»</h4><div class="spk"><b>Marta García Goded</b>, farmacéutica del COF · Teruel</div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">19:30<small>20:00 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Adolescencia y protección</span><h4>«Actividades de ocio y convivencia como factor protector de conductas de riesgo en la adolescencia»</h4><div class="spk"><b>Aroa Camacho Jené</b>, técnica del Servicio de Juventud · Mancomunidad Rincón de Ademuz<br><b>Adela Villaseca Herranz</b>, psicóloga del Servicio de Juventud · Mancomunidad Rincón de Ademuz</div></div></div>
+        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Entrenamiento funcional</h4><div class="spk">A cargo de <b>Aitor Novella Cepervelo</b></div></div></div>
+      </div></div>
+      <div class="slot"><div class="time">20:00<small>20:30 h</small></div><div class="tracks">
+        <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Relaciones intergeneracionales</span><h4>«Puentes de vida. Encuentro entre generaciones y bienestar emocional»</h4><div class="spk"><b>Ignacio Álvarez Nölting</b>, psicólogo sanitario y párroco del Rincón de Ademuz</div></div></div>
+      </div></div>
+    </div>
+
+    <!-- DURANTE LAS DOS TARDES -->
+    <div class="band rise">
+      <svg class="leaf-x" viewBox="0 0 170 120"><path d="M8 100C8 46 76 14 166 10c-6 74-64 108-128 110-8 0-28-6-38-20Z" fill="#fff"/></svg>
+      <div class="band-head"><h2>Durante las dos tardes</h2></div>
+      <div class="sub">De 18:00 a 20:00 h · para toda la familia</div>
+      <div class="grid2">
+        <div class="acti"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><h4>«Ponte en mi piel»</h4><p>Viviendo el envejecimiento desde la empatía · <b>Fundación Colisée</b></p></div></div>
+        <div class="acti"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M9 11v9M15 11v9"/></svg></div><div><h4>Juegos infantiles</h4><p>Organiza <b>Juniors Kainós</b> del Rincón de Ademuz</p></div></div>
+        <div class="acti"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 10l6-6M14 4h6v6"/><circle cx="9" cy="15" r="4"/></svg></div><div><h4>Reto saludable · gincana joven</h4><p><b>Servicio de Juventud</b> de la Mancomunidad</p></div></div>
+        <div class="acti"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9l8-5 8 5-8 4-8-4Z"/><path d="M4 9v7l8 4 8-4V9"/><path d="M9 20v-6h6v6"/></svg></div><div><h4>Stands informativos</h4><p>Con los <b>activos de salud</b> de la Comarca</p></div></div>
+      </div>
+    </div>
+
+    <!-- TEMAS DE SALUD -->
+    <div class="section-head blue rise">
+      <div class="row"><h2><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.7-9.5-9C1 9 2.5 5 6 5c2 0 3.2 1.2 4 2.5C10.8 6.2 12 5 14 5c3.5 0 5 4 3.5 7-2.5 4.3-9.5 9-5.5 9Z"/></svg>Temas que cuidamos</h2><div class="rule"></div></div>
+      <svg class="squiggle" viewBox="0 0 120 9" fill="none"><path d="M2 5c14-6 26 6 40 0s26-6 40 0 24 2 34-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="temas rise">
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8c-2-2.5-6.5-2-7.5 1.5-1 3.3 1 8 3.5 10.5 1.5 1.5 3 1.5 4 .8 1 .7 2.5.7 4-.8 2.5-2.5 4.5-7.2 3.5-10.5C18.5 6 14 5.5 12 8Z"/><path d="M12 8c0-2 .5-3.2 2-4"/></svg></div><span>Alimentación saludable</span></div>
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="M11 9l-3 3 2 3-1 5M11 9l3-1 3 2M11 9l-1 4 4 1 2 4"/></svg></div><span>Actividad física y ejercicio</span></div>
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.7-9.5-9C1 8 2.5 4 6 4c2 0 3.2 1.2 4 2.5C10.8 5.2 12 4 14 4c3.5 0 5 4 3.5 7"/><path d="M13 13h3l2-3 2 5h3" /></svg></div><span>Salud cardiovascular</span></div>
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/><path d="M12 9v5M9.5 11.5h5"/></svg></div><span>Prevención y autocuidados</span></div>
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 20c-3 0-5-2-5-5 0-1.3.5-2.3 1-3-.6-1-.6-3 .8-4.2C6 6 7.5 5.7 8.5 6 9.2 4.5 10.5 4 12 4s2.8.5 3.5 2c1-.3 2.5 0 2.7 1.8 1.4 1.2 1.4 3.2.8 4.2.5.7 1 1.7 1 3 0 3-2 5-5 5"/><path d="M12 6v14"/></svg></div><span>Bienestar emocional</span></div>
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M12 10v5M9.5 12.5h5"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6"/></svg></div><span>Talleres de primeros auxilios</span></div>
+      <div class="tema"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.4"/><circle cx="17" cy="8" r="2.4"/><circle cx="12" cy="6.5" r="2.4"/><path d="M2 19c0-2.8 2.2-4.5 5-4.5M22 19c0-2.8-2.2-4.5-5-4.5M7.5 19c0-3 2-4.7 4.5-4.7S16.5 16 16.5 19"/></svg></div><span>Espacios participativos</span></div>
+    </div>
+
+    <!-- ¿A QUIÉN VA DIRIGIDA? -->
+    <div class="section-head blue rise">
+      <div class="row"><h2><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 20c0-2.4 1.6-4 4-4"/></svg>¿A quién va dirigida?</h2><div class="rule"></div></div>
+      <svg class="squiggle" viewBox="0 0 120 9" fill="none"><path d="M2 5c14-6 26 6 40 0s26-6 40 0 24 2 34-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="aud rise">
+      <div class="aperson"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/></svg></div><span>Niñas y niños</span></div>
+      <div class="aperson"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.2"/><path d="M6 21v-4a6 6 0 0 1 12 0v4"/></svg></div><span>Adultos</span></div>
+      <div class="aperson"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="6.5" r="3"/><path d="M7 21l1-8h6l1 8M18 21l-1.5-9"/></svg></div><span>Personas mayores</span></div>
+      <div class="aperson"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M3 20v-3a4 4 0 0 1 8 0M13 20v-3a4 4 0 0 1 8 0M10.5 20v-2a1.5 1.5 0 0 1 3 0v2"/></svg></div><span>Familias</span></div>
+      <div class="aperson"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.2"/><path d="M6 21v-4a6 6 0 0 1 12 0v4"/><path d="M12 12v4M10 14h4"/></svg></div><span>Profesionales sanitarios</span></div>
+      <div class="aperson"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l1.6 3.4L17 8l-2.5 2.4.6 3.6L12 12.7 8.9 14l.6-3.6L7 8l3.4-.6L12 4Z"/><path d="M5 20c0-2.5 2-4 4.5-4M19 20c0-2.5-2-4-4.5-4"/></svg></div><span>Asociaciones y colectivos</span></div>
+    </div>
+
+    <!-- PASAPORTE -->
+    <div class="passport rise">
+      <div class="stamp"><div><b>Pasaporte</b><small>Saludable</small></div></div>
+      <div>
+        <h3>Consigue tu Pasaporte Saludable</h3>
+        <p>Participa en las actividades, ve sellando tu pasaporte y entra en el <b>sorteo de dos cestas saludables</b>.</p>
+        <div class="prize"><span>🎁 1 cesta · adultos</span><span>🎁 1 cesta · infantil</span></div>
+      </div>
+    </div>
+
+    <!-- LEMA FINAL -->
+    <div class="lema rise">
+      <svg class="lf l" viewBox="0 0 180 120"><path d="M8 100C8 46 76 14 176 10c-6 74-64 108-128 110-8 0-28-6-40-20Z" fill="#fff"/></svg>
+      <svg class="lf r" viewBox="0 0 160 120"><path d="M80 8C46 34 38 74 56 112c34-16 58-52 56-94-2-4-24-12-32-10Z" fill="#fff"/></svg>
+      <div class="q">«La salud se construye<br>en <span class="u">comunidad</span>»</div>
+      <div class="alt">Cuidarnos juntos, vivir mejor</div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <footer class="footer rise">
+    <div class="foot-tagline">
+      <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="#f2b878" stroke-width="2" stroke-linecap="round"><path d="M12 22s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="11" r="2.5"/></svg>
+      <b>Rincón de Ademuz</b>
+      <span class="sep">·</span>
+      <svg class="apple" viewBox="0 0 24 24"><path d="M12 8c-1.8-2.3-6-2-7 1-1 3 .6 7.6 3.2 10.2 1.4 1.4 2.8 1.4 3.8.7 1 .7 2.4.7 3.8-.7C18.4 16 20 11.4 19 8c-1-3-5.2-3.3-7-1Z" fill="#e2894b"/><path d="M12 8c0-1.8.6-3 2.2-3.8" stroke="#173a24" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M14 4.6c1.4-.5 2.9.1 3 1.6-1.4.5-2.9-.1-3-1.6Z" fill="#4f9d68"/></svg>
+      <b>Salud, naturaleza y comunidad</b>
+    </div>
+
+    <div class="flabel">Organizan y colaboran</div>
+    <div class="muni-row">
+      <div class="muni"><img src="assets/logos/mancomunidad.png" alt=""><span>Mancomunidad</span></div>
+      <div class="muni"><img src="assets/logos/ademuz.png" alt=""><span>Ademuz</span></div>
+      <div class="muni"><img src="assets/logos/casas_altas.png" alt=""><span>Casas Altas</span></div>
+      <div class="muni"><img src="assets/logos/casas_bajas.png" alt=""><span>Casas Bajas</span></div>
+      <div class="muni"><img src="assets/logos/castielfabib.png" alt=""><span>Castielfabib</span></div>
+      <div class="muni"><img src="assets/logos/puebla_san_miguel.png" alt=""><span>Puebla de S. Miguel</span></div>
+      <div class="muni"><img src="assets/logos/torrebaja.png" alt=""><span>Torrebaja</span></div>
+      <div class="muni"><img src="assets/logos/vallanca.png" alt=""><span>Vallanca</span></div>
+    </div>
+
+    <div class="ent-row">
+      <div class="ent wide"><img src="assets/logos/colisee.png" alt="Fundación Colisée"></div>
+      <div class="ent wide"><img src="assets/logos/arnau.png" alt="Hospital Arnau de Vilanova"></div>
+      <div class="ent wide"><img src="assets/logos/farmamundi.png" alt="Farmamundi"></div>
+      <div class="ent"><img src="assets/logos/caritas.png" alt="Cáritas"></div>
+      <div class="ent wide"><img src="assets/logos/cruzroja.png" alt="Cruz Roja"></div>
+      <div class="ent pend"><span>Sociedad Musical<br>de Ademuz</span><small>pendiente</small></div>
+      <div class="ent pend"><span>Parroquia<br>de Ademuz</span><small>pendiente</small></div>
+    </div>
+
+    <p class="foot-note"><b>I Jornada de Salud Comunitaria del Rincón de Ademuz</b> · 3 y 4 de agosto de 2026 · Ademuz (Valencia)</p>
+  </footer>
+
+</div>
+<script>document.querySelectorAll('.rise').forEach((el,i)=>{el.style.animationDelay=(i*0.05)+'s';});</script>
+</body>
+</html>
