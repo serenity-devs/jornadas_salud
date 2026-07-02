@@ -60,9 +60,10 @@
   .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;position:relative;z-index:3}
   .eyebrow{font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:12.5px;color:var(--apricot-soft);display:flex;align-items:center;gap:12px}
   .eyebrow::before{content:"";width:32px;height:2px;background:var(--apricot-soft);border-radius:2px}
-  .crest{background:rgba(255,255,255,.95);border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 12px 26px rgba(0,0,0,.22);min-width:116px}
-  .crest img{height:60px}
-  .crest span{font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green-800);text-align:center;line-height:1.25}
+  .silueta{position:absolute;top:-39px;right:54px;z-index:2;width:250px;height:250px;opacity:.9;pointer-events:none;
+    background-color:var(--apricot-soft);
+    -webkit-mask:url("assets/logos/siluetarincon.png") no-repeat center/contain;
+    mask:url("assets/logos/siluetarincon.png") no-repeat center/contain}
 
   .hero-main{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:16px}
   .hero-titles{min-width:0}
@@ -143,6 +144,7 @@
   .track .txt h4.plain{font-style:normal;font-family:"Hanken Grotesk";font-weight:800;font-size:16px}
   .track .txt .spk{font-size:13.5px;color:#54685a;line-height:1.42;margin-top:3px}
   .track .txt .spk b{color:var(--green-800);font-weight:700}
+  .track .txt .note{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;font-weight:700;color:#a85a1e;background:#fbe7d6;padding:3px 10px;border-radius:999px}
 
   /* Temas de salud */
   .temas{display:flex;flex-wrap:wrap;gap:12px}
@@ -201,7 +203,10 @@
   .lema .alt{position:relative;z-index:2;margin-top:12px;font-weight:700;color:var(--teal-300);font-size:15px;letter-spacing:.03em}
 
   /* footer */
-  .footer{background:var(--green-900);color:#dfeadf;padding:24px 56px 30px;margin-top:16px}
+  .footer{color:#dfeadf;padding:24px 56px 30px;margin-top:16px;
+    background:
+      radial-gradient(720px 320px at 15% -10%, rgba(47,138,166,.28), transparent 62%),
+      linear-gradient(200deg, var(--green-900) 0%, var(--green-800) 42%, var(--teal-800) 100%)}
   .foot-tagline{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;text-align:center}
   .foot-tagline .pin,.foot-tagline .apple{width:30px;height:30px;flex:none}
   .foot-tagline b{font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:23px;color:var(--apricot-soft)}
@@ -212,9 +217,10 @@
   .muni img{height:42px;width:auto;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.26))}
   .muni span{font-size:9.5px;font-weight:700;color:#a9cbae;text-align:center;line-height:1.15}
   .ent-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
-  .ent{background:#fff;border-radius:11px;height:50px;padding:7px 12px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.2)}
-  .ent img{max-height:31px;max-width:104px;width:auto;object-fit:contain}
-  .ent.wide img{max-width:124px}
+  .ent{background:#fff;border-radius:12px;height:64px;padding:5px 11px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+  .ent img{max-height:46px;max-width:122px;width:auto;object-fit:contain}
+  .ent.wide img{max-width:148px}
+  .ent.colisee{background:#284d28}
   .ent.pend{background:rgba(255,255,255,.05);border:2px dashed var(--green-300);color:#bcd3c0;text-align:center}
   .ent.pend span{font-size:11px;font-weight:700;line-height:1.2;padding:0 8px}
   .ent.pend small{display:block;font-size:9px;font-weight:700;color:var(--apricot-soft);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
@@ -241,7 +247,7 @@
         <div class="place-line">Rincón de Ademuz</div>
         <div class="subtitle-tag">Construyendo salud entre todos</div>
       </div>
-      <div class="crest"><img src="assets/logos/mancomunidad.png" alt="Mancomunidad del Rincón de Ademuz"><span>Mancomunidad del<br>Rincón de Ademuz</span></div>
+      <span class="silueta" role="img" aria-label="Silueta del Rincón de Ademuz"></span>
     </div>
 
     <div class="hero-meta">
@@ -319,14 +325,14 @@
       </div></div>
       <div class="slot"><div class="time">18:30<small>19:00 h</small></div><div class="tracks">
         <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Agricultura</span><h4>«Sembrando bienestar: cómo la huerta tradicional del Rincón de Ademuz cuida nuestra salud»</h4><div class="spk"><b>Cristina Villalba Gallego</b>, técnica de Agricultura · Acuerdo Territorial (RINCÓN IMPULSA)</div></div></div>
-        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Yoga</h4><div class="spk">A cargo de <b>Jesús</b></div></div></div>
+        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Yoga</h4><div class="spk"><b>Jesús Rodón Fernández</b></div><div class="note">👟 Ropa cómoda de deporte</div></div></div>
       </div></div>
       <div class="slot"><div class="time">19:00<small>19:30 h</small></div><div class="tracks">
         <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Nutrición</span><h4>«Nútrete de diez y pasa un verano sin culpas»</h4><div class="spk"><b>Marta García Goded</b>, farmacéutica del COF · Teruel</div></div></div>
       </div></div>
       <div class="slot"><div class="time">19:30<small>20:00 h</small></div><div class="tracks">
         <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Adolescencia y protección</span><h4>«Actividades de ocio y convivencia como factor protector de conductas de riesgo en la adolescencia»</h4><div class="spk"><b>Aroa Camacho Jené</b>, técnica del Servicio de Juventud · Mancomunidad Rincón de Ademuz<br><b>Adela Villaseca Herranz</b>, psicóloga del Servicio de Juventud · Mancomunidad Rincón de Ademuz</div></div></div>
-        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Entrenamiento funcional</h4><div class="spk">A cargo de <b>Aitor Novella Cepervelo</b></div></div></div>
+        <div class="track"><div class="txt"><span class="theme"><span class="tag act">Actividad</span></span><h4 class="plain">Entrenamiento funcional</h4><div class="spk"><b>Andrea Antón Hernández</b></div><div class="note">👟 Ropa cómoda de deporte</div></div></div>
       </div></div>
       <div class="slot"><div class="time">20:00<small>20:30 h</small></div><div class="tracks">
         <div class="track"><div class="txt"><span class="theme"><span class="tag pon">Ponencia</span>Relaciones intergeneracionales</span><h4>«Puentes de vida. Encuentro entre generaciones y bienestar emocional»</h4><div class="spk"><b>Ignacio Álvarez Nölting</b>, psicólogo sanitario y párroco del Rincón de Ademuz</div></div></div>
@@ -418,13 +424,12 @@
     </div>
 
     <div class="ent-row">
-      <div class="ent wide"><img src="assets/logos/colisee.png" alt="Fundación Colisée"></div>
-      <div class="ent wide"><img src="assets/logos/arnau.png" alt="Hospital Arnau de Vilanova"></div>
+      <div class="ent wide colisee"><img src="assets/logos/colisee.png" alt="Fundación Colisée"></div>
       <div class="ent wide"><img src="assets/logos/farmamundi.png" alt="Farmamundi"></div>
       <div class="ent"><img src="assets/logos/caritas.png" alt="Cáritas"></div>
       <div class="ent wide"><img src="assets/logos/cruzroja.png" alt="Cruz Roja"></div>
-      <div class="ent pend"><span>Sociedad Musical<br>de Ademuz</span><small>pendiente</small></div>
-      <div class="ent pend"><span>Parroquia<br>de Ademuz</span><small>pendiente</small></div>
+      <div class="ent"><img src="assets/logos/rinconimpulsa.png" alt="Rincón Impulsa"></div>
+      <div class="ent"><img src="assets/logos/sociedadmusical.jpeg" alt="Sociedad Musical de Ademuz"></div>
     </div>
 
     <p class="foot-note"><b>I Jornada de Salud Comunitaria del Rincón de Ademuz</b> · 3 y 4 de agosto de 2026 · Ademuz (Valencia)</p>
